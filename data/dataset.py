@@ -11,7 +11,7 @@ class TuFangDataset(Dataset):
         super().__init__()
         self.args = args
         self.seq_len = self.args.seq_len
-        data2, input2, label2 = self.loading('data/dataset/data2.csv')
+        data2, input2, label2 = self.loading('data/dataset/data3.csv')
         self.label=label2
         self.input=input2
     #数据跨度过大，对数据做一个归一化

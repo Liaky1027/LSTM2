@@ -23,7 +23,7 @@ def parse_common_args(parser):
     parser.add_argument('--load_not_strict', action='store_true', help='allow to load only common state dicts')
     parser.add_argument('--gpuid', type=int, default='0')
     parser.add_argument('--seed', type=int, default=1234)
-    parser.add_argument('--lstmsize', type=parse_tuple, default=(17, 300, 73, 4), help='input_size, hidden_size, output_size, num_layers')
+    parser.add_argument('--lstmsize', type=parse_tuple, default=(23, 300, 79, 4), help='input_size, hidden_size, output_size, num_layers')
     parser.add_argument('--seq_len', type=int, default='200', help='model seq length')
     parser.add_argument('--log_dir', type=str, default='log/lstm', help='log')
     return parser
@@ -31,8 +31,8 @@ def parse_common_args(parser):
 
 def parse_train_args(parser):
     parser = parse_common_args(parser)
-    parser.add_argument('--resume', type=bool, default=True)
-    parser.add_argument('--lr', type=float, default=1e-5, help='learning rate')    #优化器学习率  0.01  0.001
+    parser.add_argument('--resume', type=bool, default=False)
+    parser.add_argument('--lr', type=float, default=0.01, help='learning rate')    #优化器学习率  0.01  0.001
     parser.add_argument('--momentum', default=0.9, type=float, metavar='M',
                         help='momentum for sgd, alpha parameter for adam')
     parser.add_argument('--beta', default=0.999, type=float, metavar='M',
@@ -41,7 +41,7 @@ def parse_train_args(parser):
                         metavar='W', help='weight decay')
     parser.add_argument('--print_freq', type=int, default=1000)
     parser.add_argument('--model_dir', type=str, default='', help='leave blank, auto generated')
-    parser.add_argument('--batch_size', type=int, default=64)   #128 64 32
+    parser.add_argument('--batch_size', type=int, default=32)   #128 64 32
     parser.add_argument('--epochs', type=int, default=1000000)
     parser.add_argument('--useval', action='store_true')
     return parser

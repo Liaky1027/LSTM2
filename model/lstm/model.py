@@ -38,7 +38,7 @@ class LSTMModel(nn.Module):
 
 if __name__ == '__main__':
     args = prepare_train_args()
-    x = torch.randn(1,200,17)
+    x = torch.randn(1,200,23)
     lstm = LSTMModel(args)
     y = lstm(x)
     print(y.shape)
