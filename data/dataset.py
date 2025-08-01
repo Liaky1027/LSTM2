@@ -45,7 +45,7 @@ class TuFangDataset(Dataset):
             self.label = self.label[test_indices]
 
     def loading(self, filename):
-        data = pd.read_csv(filename).iloc[::5]
+        data = pd.read_csv(filename)
         self.len = len(data) - self.seq_len + 1
 
         with open('data/dataset/input_columns.csv', 'r') as file:
