@@ -2,13 +2,13 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from options import prepare_train_args
-from data.dataset import TuFangDataset
+from data.dataset import TuFangDatasetFromPkl
 
 
 class LSTMModel(nn.Module):
     def __init__(self, args):
         super(LSTMModel, self).__init__()
-        self.dataset = TuFangDataset(args)
+        self.dataset = TuFangDatasetFromPkl(args)
         self.num_features = args.seq_len
         self.input_size, self.hidden_size, self.output_size, self.num_layers = args.lstmsize
 
@@ -19,8 +19,6 @@ class LSTMModel(nn.Module):
         self.fc3 = nn.Linear(512, self.output_size)
         self.laynorm = nn.LayerNorm(self.output_size, eps=1e-6)
 
-        self.scale = self.dataset.label_scale
-        self.min = self.dataset.label_min
 
         self._init_weights()  # 初始化权重
 

@@ -7,7 +7,7 @@ from loss import my_loss
 import os
 import time
 import sys
-from data.dataset import TuFangDataset
+from data.dataset import TuFangDatasetFromPkl
 class Trainer:
     def __init__(self):
         args = prepare_train_args()
@@ -15,8 +15,8 @@ class Trainer:
         torch.manual_seed(args.seed)
         self.logger = log(args)
         self.logger.log_string('START TRAIN')
-        self.train_dataset = TuFangDataset(args, is_train=True)
-        self.val_dataset = TuFangDataset(args, is_train=False)
+        self.train_dataset = TuFangDatasetFromPkl(args)
+        self.val_dataset = TuFangDatasetFromPkl(args)
         self.train_loader = torch.utils.data.DataLoader(self.train_dataset, batch_size=args.batch_size, shuffle=True)
         self.val_loader = torch.utils.data.DataLoader(self.val_dataset, batch_size=args.batch_size, shuffle=True)
         self.model = select_model(args)
