@@ -14,7 +14,7 @@ path = os.path.join(args.model_dir, model_name)
 model.load_state_dict(torch.load(path))
 model.to(device)
 model.eval()
-x = torch.randn(1,200,17).to(device)
+x = torch.randn(1,200,23).to(device)
 output = model(x)
 print(output)
 

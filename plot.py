@@ -28,7 +28,7 @@ class Plot():
                 ax.plot(x, y2[:, i], label=name[i])
                 ax.legend()
                 ax.set_title(f"Plot {name[i]}")
-                ax.set_ylim(-1500, 1500)
+                # ax.set_ylim(-500, 500)
 
             plt.tight_layout()
             plt.show()
@@ -37,7 +37,7 @@ class Plot():
 if __name__ == '__main__':
     args = prepare_train_args()
     dataset = TuFangDataset(args, is_train = True)
-    batch = 500
+    batch = 750
     dataloader = torch.utils.data.DataLoader(dataset, batch_size=batch, shuffle=False)
     model = select_model(args)
     model_name = '{model}.pth'.format(model=args.model_type)
@@ -53,8 +53,8 @@ if __name__ == '__main__':
     x = np.arange(1, batch + 1, 1)
     y1 = y1[:, -1, :].detach().numpy()
     y2 = y2[:, -1, :].detach().numpy()
-    y1=  y1 * dataset.scale.numpy()/1000 + dataset.aipha.numpy()
-    y2 = y2 * dataset.scale.numpy()/1000 + dataset.aipha.numpy()
+    y1=  y1 * dataset.label_scale.numpy()/1000 + dataset.label_min.numpy()
+    y2 = y2 * dataset.label_scale.numpy()/1000 + dataset.label_min.numpy()
     # np.savetxt('scale.txt',dataset.scale.numpy())
     # np.savetxt('alpha.txt', dataset.scale.numpy())
 
