@@ -1,5 +1,5 @@
 import matplotlib.pyplot as plt
-from data.dataset import TuFangDataset
+from data.dataset import TuFangDatasetFromPkl
 from model.model_entry import select_model
 from options import prepare_train_args
 import torch
@@ -36,7 +36,7 @@ class Plot():
 
 if __name__ == '__main__':
     args = prepare_train_args()
-    dataset = TuFangDataset(args, is_train = True)
+    dataset = TuFangDatasetFromPkl(args)
     batch = 750
     dataloader = torch.utils.data.DataLoader(dataset, batch_size=batch, shuffle=False)
     model = select_model(args)
