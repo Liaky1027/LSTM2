@@ -5,6 +5,7 @@ from options import prepare_train_args
 import torch
 import numpy as np
 import os
+from data.dataset_csv import TuFangDatasetFromCsv
 
 
 class Plot():
@@ -36,7 +37,7 @@ class Plot():
 
 if __name__ == '__main__':
     args = prepare_train_args()
-    dataset = TuFangDatasetFromPkl(args)
+    dataset = TuFangDatasetFromCsv(args)
     batch = 750
     dataloader = torch.utils.data.DataLoader(dataset, batch_size=batch, shuffle=False)
     model = select_model(args)
@@ -53,8 +54,8 @@ if __name__ == '__main__':
     x = np.arange(1, batch + 1, 1)
     y1 = y1[:, -1, :].detach().numpy()
     y2 = y2[:, -1, :].detach().numpy()
-    y1=  y1 * dataset.label_scale.numpy()/1000 + dataset.label_min.numpy()
-    y2 = y2 * dataset.label_scale.numpy()/1000 + dataset.label_min.numpy()
+    # y1=  y1 * dataset.label_scale.numpy()/1000 + dataset.label_min.numpy()
+    # y2 = y2 * dataset.label_scale.numpy()/1000 + dataset.label_min.numpy()
     # np.savetxt('scale.txt',dataset.scale.numpy())
     # np.savetxt('alpha.txt', dataset.scale.numpy())
 

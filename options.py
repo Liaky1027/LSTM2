@@ -32,9 +32,12 @@ def parse_common_args(parser):
 def parse_train_args(parser):
     parser = parse_common_args(parser)
     parser.add_argument('--resume', type=bool, default=False)
-    # parser.add_argument('--pkl_dir', type=str, default='data/dataset/samples/', help='pkl文件路径')
-    parser.add_argument('--pkl_dir', type=str, default='dataset/samples/', help='pkl文件路径')
-    parser.add_argument('--norm_dir', type=str, default='dataset/', help='pkl文件路径')
+    parser.add_argument('--train_pkl_dir', type=str, default='data/dataset/samples/', help='pkl文件路径')
+    parser.add_argument('--val_pkl_dir', type=str, default='data/dataset/samples/', help='pkl文件路径')
+    # parser.add_argument('--pkl_dir', type=str, default='dataset/samples/', help='pkl文件路径')
+    parser.add_argument('--norm_dir', type=str, default='data/dataset/', help='norm文件路径')
+    parser.add_argument('--dataset_dir', type=str, default='data/dataset/', help='norm文件路径')
+    parser.add_argument('--data_csv', type=str, default='data5.csv', help='norm文件路径')
     parser.add_argument('--lr', type=float, default=0.0005, help='learning rate')    #优化器学习率  0.01  0.001
     parser.add_argument('--momentum', default=0.9, type=float, metavar='M',
                         help='momentum for sgd, alpha parameter for adam')

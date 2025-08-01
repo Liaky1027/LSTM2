@@ -8,6 +8,7 @@ import os
 import time
 import sys
 from data.dataset import TuFangDatasetFromPkl
+
 class Trainer:
     def __init__(self):
         args = prepare_train_args()
