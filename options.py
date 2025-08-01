@@ -38,7 +38,7 @@ def parse_train_args(parser):
     parser.add_argument('--norm_dir', type=str, default='data/dataset/', help='norm文件路径')
     parser.add_argument('--dataset_dir', type=str, default='data/dataset/', help='norm文件路径')
     parser.add_argument('--data_csv', type=str, default='data5.csv', help='norm文件路径')
-    parser.add_argument('--lr', type=float, default=0.0005, help='learning rate')    #优化器学习率  0.01  0.001
+    parser.add_argument('--lr', type=float, default=0.01, help='learning rate')    #优化器学习率  0.01  0.001
     parser.add_argument('--momentum', default=0.9, type=float, metavar='M',
                         help='momentum for sgd, alpha parameter for adam')
     parser.add_argument('--beta', default=0.999, type=float, metavar='M',
@@ -47,9 +47,9 @@ def parse_train_args(parser):
                         metavar='W', help='weight decay')
     parser.add_argument('--print_freq', type=int, default=1000)
     parser.add_argument('--model_dir', type=str, default='', help='leave blank, auto generated')
-    parser.add_argument('--batch_size', type=int, default=128)   #128 64 32
+    parser.add_argument('--batch_size', type=int, default=32)   #128 64 32
     parser.add_argument('--epochs', type=int, default=1000000)
-    parser.add_argument('--useval', action='store_true')
+    parser.add_argument('--useval', action='store_false')
     return parser
 
 
